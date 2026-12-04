@@ -33,3 +33,6 @@ frontend/coverage/
 课程报告_*.docx
 课程报告_*.pdf
 
+# Word 打开文档产生的临时锁文件
+~\$*
+
