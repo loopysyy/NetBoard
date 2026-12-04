@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: ${NETBOARD_TEST_DB_URL:jdbc:mysql://127.0.0.1:3307/netboard_test?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=utf8&connectionTimeZone=UTC}
+    username: ${DB_USERNAME:netboard_app}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: 0
+  address: 127.0.0.1
+
+netboard:
+  join-code: TEST-JOIN-CODE-2025
+  admin-username: admin
+  admin-password: AdminPass123!
+  allowed-origins:
+    - http://localhost:5174
+    - http://127.0.0.1:5174
+  session-ttl-seconds: 7200
+  max-sessions: 200
+  max-tasks: 200
+  max-ws-connections: 20
+  ws-auth-timeout-seconds: 5
+
+logging:
+  level:
+    root: WARN

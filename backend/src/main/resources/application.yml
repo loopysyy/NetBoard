@@ -1,0 +1,71 @@
+server:
+  port: ${SERVER_PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  error:
+    include-message: never
+    include-stacktrace: never
+    whitelabel:
+      enabled: false
+
+spring:
+  application:
+    name: netboard
+  datasource:
+    url: ${DB_URL:jdbc:mysql://127.0.0.1:3307/netboard?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 3000
+      pool-name: netboard-pool
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+    serialization:
+      write-dates-as-timestamps: false
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+netboard:
+  join-code: ${NETBOARD_JOIN_CODE}
+  admin-username: ${NETBOARD_ADMIN_USERNAME:}
+  admin-password: ${NETBOARD_ADMIN_PASSWORD:}
+  allowed-origins: ${NETBOARD_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:8080,http://127.0.0.1:8080}
+  session-ttl-seconds: ${NETBOARD_SESSION_TTL:7200}
+  max-sessions: ${NETBOARD_MAX_SESSIONS:20}
+  max-tasks: ${NETBOARD_MAX_TASKS:200}
+  max-ws-connections: ${NETBOARD_MAX_WS:20}
+  ws-auth-timeout-seconds: 5
+
+logging:
+  level:
+    root: INFO
+    com.example.netboard: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] %logger{36} - %msg%n"

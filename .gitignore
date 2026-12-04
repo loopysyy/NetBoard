@@ -1,0 +1,35 @@
+# 本地机密与运行产物
+.env
+.env.local
+*.log
+logs/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# 构建产物
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/coverage/
+
+# 项目内隔离工具链与本地数据（可重新下载/初始化，不提交）
+.tools/
+.local/
+.tmp-run/
+.tmp-test/
+.tmp-esbuild/
+*.tmpdir/
+*.tmp
+
+# 临时脚本与课程报告（含个人信息，不发布）
+.tmp-*
+课程报告_*.docx
+课程报告_*.pdf
+
